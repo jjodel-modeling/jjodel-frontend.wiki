@@ -41,6 +41,10 @@ It is the "automatic" element type.
 
 
 # React terms
-# component: either a classic html element defined by a html tag, or a jodel-defined component such as <Vertex /> </Input> ... which will not directly appear in the html as a tag, but will be expanded in a html content dictated by the props given to it. It is akin to calling a function which accepts props as arguments and returns a html node which replaces the component tag.
+### component
+either a classic html element defined by a html tag, or a jodel-defined component such as <Vertex /> </Input> ... which will not directly appear in the html as a tag, but will be expanded in a html content dictated by the props given to it.
 
-# props: an extension of html attributes, they can be used as simple html attributes or as a mean to provide data to subcomponents in react.
+It is akin to calling a function which accepts props as arguments and returns a html node which replaces the component tag.
+
+### props
+An extension of html attributes, they can be used as simple html attributes or as a mean to provide data to subcomponents in react.
