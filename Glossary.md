@@ -38,3 +38,9 @@ They are [Vertexes](https://github.com/MDEGroup/jjodel/wiki/Glossary#Vertex) wit
 An elements which gets replaced with the most suited graph element type for a combination of his assigned view and model element.
 The view might demand a graph element type, otherwise it picks one according to the model element type (model -> graph, class -> vertex...)
 It is the "automatic" element type.
+
+
+# React terms
+# component: either a classic html element defined by a html tag, or a jodel-defined component such as <Vertex /> </Input> ... which will not directly appear in the html as a tag, but will be expanded in a html content dictated by the props given to it. It is akin to calling a function which accepts props as arguments and returns a html node which replaces the component tag.
+
+# props: an extension of html attributes, they can be used as simple html attributes or as a mean to provide data to subcomponents in react.
