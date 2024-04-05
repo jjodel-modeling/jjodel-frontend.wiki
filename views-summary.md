@@ -177,6 +177,8 @@ The final score is computed as: prerequisite_bonus \* subView_bonus \* view_prio
 ## Overriding the score
 In JSX editor, when defining the <Vertex />, <DefaultNode /> or other tags that will generate a graph element, it is possible to add a [props](https://github.com/MDEGroup/jjodel/wiki/Glossary#props) named "view" which can contain a View, a Pointer<View> or a view name.
 
+If multiple views share the same name, it is also possible to specify a "path" through subviews. If there is a "package_view" with a subview "class_view" "package_view.class_view" will retrieve "class_view", the path can contain spaces if a view name have them.
+
 If given, the target view will become the main view regardless of his score.
 
 The "views" props can be used to forcefully assign a set of decorative views.
