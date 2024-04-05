@@ -1,21 +1,24 @@
 * Summary
-*  What is a view
-*  Editors
-    * JSX
-    * Usage Declarations
-    * Constants
-    * CSS/LESS
-    * OCL Editor
-    * JS condition
-    * onDataUpdate
-    * Other events
-    * 
-* Advanced behaviors
-    * View Stack
-    * View score & assignment
-* Other View options
+*  [What is a view](https://github.com/MDEGroup/jjodel/wiki/views-summary#intro)
+*  [Editors](https://github.com/MDEGroup/jjodel/wiki/views-summary#editors)
+    * [JSX](https://github.com/MDEGroup/jjodel/wiki/views-summary#1-jsx-editor)
+    * [Usage Declarations](https://github.com/MDEGroup/jjodel/wiki/views-summary#2-usage-declarations)
+    * [Constants](https://github.com/MDEGroup/jjodel/wiki/views-summary#3-constants)
+    * [CSS/LESS](https://github.com/MDEGroup/jjodel/wiki/views-summary#4-css-editor)
+    * [OCL Editor](https://github.com/MDEGroup/jjodel/wiki/views-summary#5-ocl-editor)
+    * [JS condition](https://github.com/MDEGroup/jjodel/wiki/views-summary#6-js-condition)
+    * [onDataUpdate](https://github.com/MDEGroup/jjodel/wiki/views-summary#7-on-data-update)
+    * [Other events](https://github.com/MDEGroup/jjodel/wiki/views-summary#8-all-other-on--events)
+* [Advanced features](https://github.com/MDEGroup/jjodel/wiki/views-summary#advanced-features)
+    * [Sub Views](https://github.com/MDEGroup/jjodel/wiki/views-summary#sub-views)
+    * [Decorative Views](https://github.com/MDEGroup/jjodel/wiki/views-summary#decorative-views)
+    * [View score & assignment](https://github.com/MDEGroup/jjodel/wiki/views-summary#scores)
+    * [Overriding the score](https://github.com/MDEGroup/jjodel/wiki/views-summary#overriding-the-score)
+* [Other options](https://github.com/MDEGroup/jjodel/wiki/views-summary#other-options)
+    * [store size in view](https://github.com/MDEGroup/jjodel/wiki/views-summary#store-size-in-view)
 
 ***
+
 # Intro
 A view, is a set of graphical syntax and semantic behavior applied to an [element in the graph](https://github.com/MDEGroup/jjodel/wiki/Glossary#graphelement).
 
@@ -102,7 +105,7 @@ The editor can contain multiple non-expression javascript statements such as if,
 However the last line must be a valid javascript expression that computes into a boolean or numeric value.
 
 
-# 4) On data update
+# 7) On data update
 An event triggered every time the usage declarations check passes and the element is re-rendered, which is a user-defined subset of all the possible model changes.
 
 The user is free to perform any action here, such as moving the node to a set of coordinates dictated by the model, or even updating the model to implement derived attributes. like if "radius" feature changed, update the "area" feature accordingly.
@@ -113,7 +116,7 @@ Such loops are detected and halted after 10 executions performed in less than 0.
 
 Slower computers (or huge models) which cannot execute the event more than 10 times in 0.3 seconds might cause the editor to become permanently unresponsive.
 
-# 5) All other On ... Events
+# 8) All other On ... Events
 They are free to perform any action editing the model or the node, even restricting his movements or layout to a specific pattern.
 *  \*-start events are triggered only once when the user begins a drag/resize/rotation interaction, and the element is still in his original layout.
 *  \*-end events are triggered only once when the user completes a drag/resize/rotation interaction, and the element is in his destination location/size/angle.
@@ -128,7 +131,10 @@ Warning 2: Since this event is triggered multiple times, use it only if it is un
 A similar result can be obtained with a "*-end" event, which will not dictate the movement while the element is dragging, but can bring it back to the closest valid position outside the "no-drag area" when the drag is finished. Similar constraints can be done for Resize/Rotate events.
 
 
-# Advanced behaviour
+***
+
+
+# Advanced features
 
 ## SubViews
 A view can list N other views as "sub views", which can get a customizable score boost, which will recommend a view to be used for his subelements if eligible.
@@ -188,7 +194,10 @@ The "views" props can be used to forcefully assign a set of decorative views.
 when a graph element matches multiple views, they form a stack, where 
 
 
-# Other view options
+***
+
+
+# Other options
 ## store size in view
 If this option is active, a node using this view will not share his position with other views, so if this view is disabled (viewpoint change), the node will revert to the position he had before being matched with this view. and if this view is re-enabled the node will be back to his former position.
 
