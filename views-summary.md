@@ -147,7 +147,7 @@ If there is a naming conflict between destructured contexts, the following prior
 
 # Advanced features
 
-## SubViews
+## Sub Views
 A view can list N other views as "sub views", which can get a customizable score boost, which will recommend a view to be used for his subelements if eligible.
 For example if there is are a set of "red themed" views, and a set of "blue themed" views, it makes sense to have the _red themed class view_ as a subview of the _red themed package view_, and the blue-classes as subviews of blue-packages.
 So the classes contained in a red themed package will be red themed as well, and the classes contained in a blue-themed package will be blue, even if both class views ocl/jsCondition are matching the class and both could be eligible.
