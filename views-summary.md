@@ -9,6 +9,7 @@
     * [JS condition](https://github.com/MDEGroup/jjodel/wiki/views-summary#6-js-condition)
     * [onDataUpdate](https://github.com/MDEGroup/jjodel/wiki/views-summary#7-on-data-update)
     * [Other events](https://github.com/MDEGroup/jjodel/wiki/views-summary#8-all-other-on--events)
+* (Context in editors)[https://github.com/MDEGroup/jjodel/wiki/views-summary#context-in-editors]
 * [Advanced features](https://github.com/MDEGroup/jjodel/wiki/views-summary#advanced-features)
     * [Sub Views](https://github.com/MDEGroup/jjodel/wiki/views-summary#sub-views)
     * [Decorative Views](https://github.com/MDEGroup/jjodel/wiki/views-summary#decorative-views)
@@ -105,7 +106,7 @@ The editor can contain multiple non-expression javascript statements such as if,
 However the last line must be a valid javascript expression that computes into a boolean or numeric value.
 
 
-# 7) On data update
+## 7) On data update
 An event triggered every time the usage declarations check passes and the element is re-rendered, which is a user-defined subset of all the possible model changes.
 
 The user is free to perform any action here, such as moving the node to a set of coordinates dictated by the model, or even updating the model to implement derived attributes. like if "radius" feature changed, update the "area" feature accordingly.
@@ -116,7 +117,7 @@ Such loops are detected and halted after 10 executions performed in less than 0.
 
 Slower computers (or huge models) which cannot execute the event more than 10 times in 0.3 seconds might cause the editor to become permanently unresponsive.
 
-# 8) All other On ... Events
+## 8) All other On ... Events
 They are free to perform any action editing the model or the node, even restricting his movements or layout to a specific pattern.
 *  \*-start events are triggered only once when the user begins a drag/resize/rotation interaction, and the element is still in his original layout.
 *  \*-end events are triggered only once when the user completes a drag/resize/rotation interaction, and the element is in his destination location/size/angle.
@@ -130,6 +131,16 @@ Warning 2: Since this event is triggered multiple times, use it only if it is un
 
 A similar result can be obtained with a "*-end" event, which will not dictate the movement while the element is dragging, but can bring it back to the closest valid position outside the "no-drag area" when the drag is finished. Similar constraints can be done for Resize/Rotate events.
 
+
+# Editors available context
+
+![context jodel](https://github.com/MDEGroup/jjodel/assets/32931357/6fe1e9f1-5da3-450d-9250-169e296cf494)
+usageDeclarations, constants, and props are accessible in destructured form too.
+Meaning they are accessible both through "constants.constant_name" and simply as "constant_name".
+If there is a naming conflict between destructured contexts, the following priority is used:
+1) usage declarations
+2) constants
+3) props
 
 ***
 
