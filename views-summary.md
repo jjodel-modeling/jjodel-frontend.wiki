@@ -9,7 +9,7 @@
     * [JS condition](https://github.com/MDEGroup/jjodel/wiki/views-summary#6-js-condition)
     * [onDataUpdate](https://github.com/MDEGroup/jjodel/wiki/views-summary#7-on-data-update)
     * [Other events](https://github.com/MDEGroup/jjodel/wiki/views-summary#8-all-other-on--events)
-* (Context in editors)[https://github.com/MDEGroup/jjodel/wiki/views-summary#context-in-editors]
+* [Context in editors](https://github.com/MDEGroup/jjodel/wiki/views-summary#editors-available-context)
 * [Advanced features](https://github.com/MDEGroup/jjodel/wiki/views-summary#advanced-features)
     * [Sub Views](https://github.com/MDEGroup/jjodel/wiki/views-summary#sub-views)
     * [Decorative Views](https://github.com/MDEGroup/jjodel/wiki/views-summary#decorative-views)
