@@ -166,7 +166,8 @@ If this condition is satisfied, there are 2 possible bonus multipliers:
     * (2) for inheritance match, eg: requesting DStructuralFeature, which can match attributes, references and operations and matching one of those. Or DNamedElement or any other [Ecore type](https://download.eclipse.org/modeling/emf/emf/javadoc/2.9.0/org/eclipse/emf/ecore/package-summary.html) which can have subclasses.
 
 2) subView bonus: if the element containing this one is recommending the current view through his subview collection, a user-defined bonus will apply.
-3) view Priority, there are 3 subcases, the first valid case applies.
+3) view Priority: if OCL or jsCondition are present but failed the match, the view will mismatch without proceeding.
+    Otherwise there are 3 subcases, the first valid applies.
     1) If the jsCondition returns a number instead of a boolean, that number is the view_priority.
     2) Can be manually defined by the user.
     3) If neither, it is the sum of the ocl and jsCondition length as raw strings (an euristic to give more weight to more "complex" queries).
