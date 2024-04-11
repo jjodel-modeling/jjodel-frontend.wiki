@@ -174,16 +174,18 @@ When a graph element matches multiple views, each view is given a score.
 The views will then be sorted according to their score, to pick the single _main view_ with highest score, discarding all other matching _main view_s, and to determine the order of concatenation of _decorative view_s
 
 
-The view score is obtained by combining 3 subscores:
-1) prerequisite_bonus: The view can dictate which model type elements can be applied to (classes, objects, packages...) if the model element is not of the current type, it will declare a mismatch without evaluating other scores.
+The view score is obtained by combining 4 subscores:
+1) viewpoint bonus: Only views from non-exclusive viewpoints or the active one can be matched. Views from the active viewpoint get a multiplicative bonus of 2, views from non-esclusive viewpoints have no bonus.
+
+2) pre-requisite_bonus: The view can dictate which model type elements can be applied to (classes, objects, packages...) if the model element is not of the current type, it will declare a mismatch without evaluating other scores.
 
 If this condition is satisfied, there are 2 possible bonus multipliers:
     * (1) for implicit matches with the "any" condition.
     * (3) for exact match, eg: requesting DAttribute model type and being applied to an attribute.
     * (2) for inheritance match, eg: requesting DStructuralFeature, which can match attributes, references and operations and matching one of those. Or DNamedElement or any other [Ecore type](https://download.eclipse.org/modeling/emf/emf/javadoc/2.9.0/org/eclipse/emf/ecore/package-summary.html) which can have subclasses.
 
-2) subView bonus: if the element containing this one is recommending the current view through his subview collection, a user-defined bonus will apply.
-3) view Priority: if OCL or jsCondition are present but failed the match, the view will mismatch without proceeding.
+3) subView bonus: if the element containing this one is recommending the current view through his subview collection, a user-defined bonus will apply.
+4) view Priority: if OCL or jsCondition are present but failed the match, the view will mismatch without proceeding.
     Otherwise there are 3 subcases, the first valid applies.
     1) If the jsCondition returns a number instead of a boolean, that number is the view_priority.
     2) Can be manually defined by the user.
