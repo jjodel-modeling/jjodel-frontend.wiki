@@ -13,7 +13,7 @@
   * m1 -> m2 generate schema (todo)
   * m2t through views
   * t2m no yet
-* users can extend the interface to introduce new methods to make m2m transformations (events)
+  * users can extend the interface to introduce new methods to make m2m transformations (events)
 
 * view/viewpoints
 * validation views
