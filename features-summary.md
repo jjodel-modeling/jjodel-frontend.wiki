@@ -8,7 +8,7 @@
 * assist users to enhance separation of presentation logic and business logic (usageDeclarations)
 * assist users to improve separation of concerns through collaborative editing and viewpoint switching
 
-## Functional:
+## Functional (core):
 * model/metamodel editor
 * model transformations
   * m2 -> m1 coevolution
@@ -20,7 +20,7 @@
 * view/viewpoints
 * validation views
 
-### Advanced stuff:
+### Functional (Advanced):
 * decorator views (incrementally add features to existing views)
 * memorec
 * positional/projectional editor
