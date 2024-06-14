@@ -1,7 +1,7 @@
 # Jodel features
 
 ## Non-Functional:
-* support both offline / cloud
+* support both offline (PWA) and cloud usage
 * interoperability ecore
 * collaborative in real time
 * extensible by users
